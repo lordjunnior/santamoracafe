@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Santamora em Guaramirim, SC | Confeitaria, Café &amp; Coffee Break</title>
+  <title>Santamora | Confeitaria Artesanal, Café &amp; Coffee Break em Santa Catarina</title>
   <meta name="description" content="Encomende bolos, tortas e doces artesanais. Cafés especiais na cafeteria e coffee break para reuniões, eventos e empresas. Peça seu orçamento pelo WhatsApp.">
   <meta name="theme-color" content="#FAF3E8">
   <meta property="og:title" content="Santamora — confeitaria artesanal e coffee break">
@@ -18,9 +18,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Pacifico&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/santamora.css?v=20">
+  <link rel="stylesheet" href="assets/santamora.css?v=26">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Bakery","name":"Santamora Confeitaria & Café","telephone":"+5547996433875","image":"https://santamora-proposta.vercel.app/assets/mesa-panorama.webp","address":{"@type":"PostalAddress","streetAddress":"Rua Antônio Zimmermann, 137","addressLocality":"Guaramirim","addressRegion":"SC","addressCountry":"BR"},"sameAs":["https://www.instagram.com/santamoracafe/"]}
+  {"@context":"https://schema.org","@type":["Bakery","CafeOrCoffeeShop"],"name":"Santamora Confeitaria & Café","telephone":"+5547996433875","priceRange":"$$","servesCuisine":["Confeitaria Artesanal","Cafés Especiais","Coffee Break Corporativo","Doces para Eventos"],"image":"https://santamora-proposta.vercel.app/assets/mesa-panorama.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=Rua+Ant%C3%B4nio+Zimmermann+137+Guaramirim+SC","address":{"@type":"PostalAddress","streetAddress":"Rua Antônio Zimmermann, 137","addressLocality":"Guaramirim","addressRegion":"SC","postalCode":"89270-000","addressCountry":"BR"},"geo":{"@type":"GeoCoordinates","latitude":-26.4731,"longitude":-49.0028},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"19:00"}],"areaServed":[{"@type":"State","name":"Santa Catarina"},{"@type":"City","name":"Guaramirim"},{"@type":"City","name":"Jaraguá do Sul"},{"@type":"City","name":"Joinville"},{"@type":"City","name":"Schroeder"},{"@type":"City","name":"Massaranduba"},{"@type":"City","name":"Blumenau"}],"sameAs":["https://www.instagram.com/santamoracafe/"]}
   </script>
 </head>
 <body>
@@ -38,6 +38,7 @@
       <a href="#orcador" data-order-open="caixa">Presentes</a>
       <a href="#orcador" data-order-open="festa">Eventos e celebrações</a>
       <a href="#orcador" data-order-open="empresa">Coffee break para empresas</a>
+      <a class="mobile-menu-cta" href="#orcador" data-order-open="rapido">Montar pedido <span aria-hidden="true">↗</span></a>
     </div>
     <div class="calda-header" aria-hidden="true"></div>
   </header>
@@ -45,6 +46,44 @@
   <main id="conteudo">
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <picture class="hero-photo"><source media="(max-width: 680px)" srcset="assets/mesa-santamora.webp"><img src="assets/mesa-panorama.webp" alt="Mesa Santamora com bolo de morango, croissants, pães de queijo e café" fetchpriority="high"></picture>
+      <div class="hero-steam-stage" aria-hidden="true">
+        <div class="coffee-steam-wrapper">
+          <div class="coffee-steam-track">
+            <svg class="coffee-steam-svg" viewBox="0 0 110 150" width="110" height="150" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="coffee-steam-filter-a" x="0" y="0" width="110" height="150" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.02 0.015" numOctaves="2" seed="5" stitchTiles="stitch" result="turb"/>
+                  <feDisplacementMap in="SourceGraphic" in2="turb" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+                </filter>
+              </defs>
+              <g filter="url(#coffee-steam-filter-a)" stroke-linecap="round">
+                <path d="M54 122 C45 98, 63 74, 52 48 C48 37, 53 28, 56 20" stroke="rgba(255,255,255,0.45)" stroke-width="15"/>
+                <path d="M39 138 C32 118, 45 96, 37 74 C34 65, 38 59, 41 54" stroke="rgba(255,255,255,0.34)" stroke-width="11"/>
+                <path d="M66 196 C74 174, 59 150, 69 126 C73 115, 68 107, 65 100" stroke="rgba(255,255,255,0.38)" stroke-width="13"/>
+                <path d="M66 46 C74 24, 59 0, 69 -24 C73 -35, 68 -43, 65 -50" stroke="rgba(255,255,255,0.38)" stroke-width="13"/>
+                <path d="M47 176 C39 155, 52 132, 44 108 C41 98, 45 90, 48 84" stroke="rgba(255,255,255,0.36)" stroke-width="12"/>
+                <path d="M47 26 C39 5, 52 -18, 44 -42 C41 -52, 45 -60, 48 -66" stroke="rgba(255,255,255,0.36)" stroke-width="12"/>
+              </g>
+            </svg>
+            <svg class="coffee-steam-svg" viewBox="0 0 110 150" width="110" height="150" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="coffee-steam-filter-b" x="0" y="0" width="110" height="150" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.02 0.015" numOctaves="2" seed="5" stitchTiles="stitch" result="turb"/>
+                  <feDisplacementMap in="SourceGraphic" in2="turb" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+                </filter>
+              </defs>
+              <g filter="url(#coffee-steam-filter-b)" stroke-linecap="round">
+                <path d="M54 122 C45 98, 63 74, 52 48 C48 37, 53 28, 56 20" stroke="rgba(255,255,255,0.45)" stroke-width="15"/>
+                <path d="M39 138 C32 118, 45 96, 37 74 C34 65, 38 59, 41 54" stroke="rgba(255,255,255,0.34)" stroke-width="11"/>
+                <path d="M66 196 C74 174, 59 150, 69 126 C73 115, 68 107, 65 100" stroke="rgba(255,255,255,0.38)" stroke-width="13"/>
+                <path d="M66 46 C74 24, 59 0, 69 -24 C73 -35, 68 -43, 65 -50" stroke="rgba(255,255,255,0.38)" stroke-width="13"/>
+                <path d="M47 176 C39 155, 52 132, 44 108 C41 98, 45 90, 48 84" stroke="rgba(255,255,255,0.36)" stroke-width="12"/>
+                <path d="M47 26 C39 5, 52 -18, 44 -42 C41 -52, 45 -60, 48 -66" stroke="rgba(255,255,255,0.36)" stroke-width="12"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
       <div class="hero-inner">
         <div class="hero-copy">
           <p class="eyebrow">SANTAMORA <span>•</span> CONFEITARIA ARTESANAL &amp; EVENTOS</p>
@@ -179,29 +218,205 @@
 
     <section class="atelier-section section-pad" aria-labelledby="atelier-title">
       <div class="container atelier-layout"><div class="atelier-video"><video autoplay muted loop playsinline preload="metadata" poster="assets/video-preview.jpg" aria-label="Preparação de café e doces na Santamora"><source src="assets/cafe-em-preparo.mp4" type="video/mp4"></video><span class="video-caption">CADA DETALHE FEITO NA HORA <i>✦</i></span></div><div class="atelier-copy"><p class="eyebrow">DO ATELIÊ PARA A VITRINE</p><h2 id="atelier-title">Dá para sentir o <em>carinho</em> em cada camada.</h2><p>Tem massa saindo do forno, café sendo passado e doce finalizado com calma. A gente prepara tudo pensando no prazer da primeira mordida — e na vontade de voltar.</p><a class="button button-outline" href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener">Veja os bastidores no Instagram <span>↗</span></a></div></div>
-      <div class="container instagram-strip"><a href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener" class="insta-label"><span class="insta-icon" aria-hidden="true">◎</span><span><b>@santamoracafe</b><small>Vitrine, bastidores e novidades</small></span><span class="insta-arrow">↗</span></a><div class="insta-photos"><a href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener"><video autoplay muted loop playsinline preload="none" poster="assets/vitrine-bolo-morango.jpg" aria-label="Finalização de um doce na cozinha Santamora"><source src="assets/doces-sendo-finalizados.mp4" type="video/mp4"></video></a><a href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener"><img src="assets/vitrine-torta-frutas.jpg" alt="Torta artesanal decorada com frutas" loading="lazy"></a><a href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener"><video autoplay muted loop playsinline preload="none" poster="assets/vitrine-docinhos.jpg" aria-label="Atendimento e vitrine da Santamora"><source src="assets/santamora-no-balcao.mp4" type="video/mp4"></video></a><a href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener"><img src="assets/vitrine-cookies.jpg" alt="Cookies artesanais com gotas de chocolate" loading="lazy"></a></div></div>
+      <div class="container instagram-strip"><div class="insta-card"><div class="insta-card-copy"><p class="insta-handle">@santamoracafe</p><p class="insta-subtitle">Bastidores, novidades e encomendas do dia</p></div><a class="insta-cta" href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener noreferrer">Seguir no Instagram <span aria-hidden="true">↗</span></a></div><div class="insta-photos"><a href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener"><video autoplay muted loop playsinline preload="none" poster="assets/vitrine-bolo-morango.jpg" aria-label="Finalização de um doce na cozinha Santamora"><source src="assets/doces-sendo-finalizados.mp4" type="video/mp4"></video></a><a href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener"><img src="assets/vitrine-torta-frutas.jpg" alt="Torta artesanal decorada com frutas" loading="lazy"></a><a href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener"><video autoplay muted loop playsinline preload="none" poster="assets/vitrine-docinhos.jpg" aria-label="Atendimento e vitrine da Santamora"><source src="assets/santamora-no-balcao.mp4" type="video/mp4"></video></a><a href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener"><img src="assets/vitrine-cookies.jpg" alt="Cookies artesanais com gotas de chocolate" loading="lazy"></a></div></div>
     </section>
-    <div class="wave wave-white-to-blue" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 48 C170 20 300 73 480 48 S780 16 960 48 S1260 76 1440 42 V90 H0Z"/></svg></div>
+    <div class="wave wave-white-to-cream" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 48 C170 20 300 73 480 48 S780 16 960 48 S1260 76 1440 42 V90 H0Z"/></svg></div>
 
-    <section class="visit-section" id="local" aria-labelledby="visit-title"><div class="container visit-layout"><div><p class="eyebrow">A CASA ESTÁ DE PORTAS ABERTAS</p><h2 id="visit-title">Seu próximo café<br>pode ser <em>aqui.</em></h2><p>Rua Antônio Zimmermann, 137 · Centro · Guaramirim/SC<br>Segunda a sábado, 9h às 19h · Feriados, 14h às 19h</p><a class="button button-dark" href="https://www.google.com/maps/search/?api=1&query=Rua+Ant%C3%B4nio+Zimmermann+137+Guaramirim+SC" target="_blank" rel="noopener">Como chegar <span>↗</span></a></div><figure><img src="assets/cafe.jpg" alt="Café preparado para servir na Santamora" loading="lazy"><figcaption>um café quentinho muda qualquer tarde</figcaption></figure></div></section>
-    <div class="wave wave-blue-to-pink" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 44 C180 14 300 76 480 46 S780 14 960 46 S1260 75 1440 40 V90 H0Z"/></svg></div>
+    <section class="visit-section" id="local" aria-labelledby="visit-title">
+      <div class="container concierge-bento">
+        <div class="concierge-left">
+          <div class="concierge-main-card">
+            <div class="concierge-top-meta">
+              <span class="live-status-pill" data-live-status><i class="live-dot" aria-hidden="true"></i><span data-live-status-text>Aberta de seg a sáb · 9h às 19h</span></span>
+              <span class="concierge-eyebrow">CONCIERGE SANTAMORA</span>
+            </div>
+            <h2 id="visit-title">Seu próximo café<br>pode ser <em>aqui.</em></h2>
+            <div class="desire-clock-box">
+              <p class="desire-clock-kicker" data-desire-kicker>NA VITRINE HOJE • CAFÉ &amp; CONFEITARIA FRESCA</p>
+              <p class="desire-clock-copy" data-desire-text>Café passado na hora, fatias generosas e retirada rápida para quem vem de perto — além de coffee breaks e encomendas entregues para eventos em Santa Catarina.</p>
+            </div>
+            <div class="concierge-actions">
+              <a class="concierge-btn concierge-btn-pink" data-route-maps href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Ant%C3%B4nio+Zimmermann,+137,+Guaramirim,+SC" target="_blank" rel="noopener noreferrer">Traçar rota no Maps <span aria-hidden="true">↗</span></a>
+              <a class="concierge-btn concierge-btn-white" data-route-waze href="https://waze.com/ul?q=Rua%20Ant%C3%B4nio%20Zimmermann%20137%20Guaramirim%20SC&amp;navigate=yes" target="_blank" rel="noopener noreferrer">Abrir no Waze <span aria-hidden="true">↗</span></a>
+              <button class="concierge-btn concierge-btn-cream" type="button" data-copy-address="Rua Antônio Zimmermann, 137 - Centro, Guaramirim - SC, 89270-000">Copiar endereço</button>
+            </div>
+          </div>
+
+          <div class="concierge-showcase-card">
+            <div class="concierge-showcase-media">
+              <video autoplay muted loop playsinline preload="metadata" poster="assets/vitrine-cafe-doce.jpg" aria-label="Vitrine fresca e atendimento na cafeteria Santamora"><source src="assets/santamora-no-balcao.mp4" type="video/mp4"></video>
+              <span class="showcase-badge">VITRINE FRESCA</span>
+            </div>
+            <div class="concierge-showcase-info">
+              <p class="showcase-kicker">A CASA &amp; RETIRADA EXPRESSA</p>
+              <address class="concierge-address">
+                <strong>Rua Antônio Zimmermann, 137</strong>
+                <span>Centro · Guaramirim, Santa Catarina</span>
+              </address>
+              <p class="concierge-hours">Seg a sáb, <time datetime="09:00">9h</time> às <time datetime="19:00">19h</time> · Feriados, <time datetime="14:00">14h</time> às <time datetime="19:00">19h</time></p>
+              <div class="concierge-perks"><span>✦ Estacionamento fácil</span><span>✦ Retirada sem fila</span><span>✦ Eventos em SC</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="concierge-map-card">
+          <div class="map-card-header">
+            <div class="map-mode-tabs" role="tablist" aria-label="Escolha a visualização do mapa">
+              <button class="map-mode-tab is-active" type="button" role="tab" aria-selected="true" data-map-tab="visita">☕ Visitar a Cafeteria</button>
+              <button class="map-mode-tab" type="button" role="tab" aria-selected="false" data-map-tab="eventos">✦ Eventos &amp; Empresas SC</button>
+            </div>
+            <button class="map-embed-toggle" type="button" data-toggle-google-embed aria-pressed="false">Google Maps ao vivo ⊞</button>
+          </div>
+
+          <div class="map-stage">
+            <div class="map-view is-active" data-map-view="visita">
+              <svg class="smart-map-svg" viewBox="0 0 620 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa ilustrado de acesso à Santamora pelas principais vias e cidades vizinhas">
+                <rect width="620" height="320" fill="#F6ECDC"/>
+                <path d="M0 248 C110 232, 200 268, 315 252 C430 236, 515 266, 620 246 L620 320 L0 320 Z" fill="#DCE9E2"/>
+                <path d="M0 258 C115 244, 205 276, 320 262 C435 248, 520 274, 620 256" stroke="#1B4D3E" stroke-opacity="0.25" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+                <g fill="#EFE2CE" stroke="#DFCBB0" stroke-width="1">
+                  <rect x="34" y="28" width="112" height="58" rx="10"/>
+                  <rect x="168" y="24" width="128" height="62" rx="10"/>
+                  <rect x="322" y="26" width="122" height="60" rx="10"/>
+                  <rect x="468" y="28" width="118" height="58" rx="10"/>
+                  <rect x="42" y="112" width="104" height="72" rx="10"/>
+                  <rect x="172" y="110" width="116" height="74" rx="10"/>
+                  <rect x="326" y="110" width="118" height="74" rx="10"/>
+                  <rect x="470" y="112" width="114" height="72" rx="10"/>
+                  <rect x="186" y="204" width="110" height="36" rx="8"/>
+                  <rect x="328" y="204" width="114" height="36" rx="8"/>
+                </g>
+                <g stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" fill="none">
+                  <path d="M-10 98 L630 98"/>
+                  <path d="M-10 194 L630 194"/>
+                  <path d="M158 -10 L158 255"/>
+                  <path d="M310 -10 L310 260"/>
+                  <path d="M456 -10 L456 254"/>
+                  <path d="M22 240 C120 194, 210 194, 310 152 C412 110, 505 98, 610 56"/>
+                </g>
+                <g stroke="#D7C1A3" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.6">
+                  <path d="M-10 98 L630 98"/>
+                  <path d="M-10 194 L630 194"/>
+                  <path d="M158 -10 L158 255"/>
+                  <path d="M310 -10 L310 260"/>
+                  <path d="M456 -10 L456 254"/>
+                </g>
+                <g font-family="DM Sans, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#361C15" opacity="0.68">
+                  <text x="352" y="94">RUA ANTÔNIO ZIMMERMANN</text>
+                  <text x="184" y="190">RUA 28 DE AGOSTO</text>
+                  <rect x="506" y="54" width="54" height="18" rx="9" fill="#FAF3E8" stroke="#361C15" stroke-width="1.2"/>
+                  <text x="533" y="66" text-anchor="middle" font-size="8.5" opacity="1">BR-101</text>
+                  <rect x="58" y="196" width="54" height="18" rx="9" fill="#FAF3E8" stroke="#361C15" stroke-width="1.2"/>
+                  <text x="85" y="208" text-anchor="middle" font-size="8.5" opacity="1">BR-280</text>
+                </g>
+                <path id="smart-route-halo" d="M232 148 C264 148, 286 124, 310 98" stroke="#F884BA" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.55"/>
+                <path id="smart-route-line" class="smart-route-animated" d="M232 148 C264 148, 286 124, 310 98" stroke="#361C15" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="7 7" fill="none"/>
+                <g id="smart-origin-group" transform="translate(232,148)">
+                  <circle r="11" fill="#F884BA" opacity="0.35"/>
+                  <circle r="6" fill="#1B4D3E" stroke="#FAF3E8" stroke-width="2"/>
+                </g>
+                <g transform="translate(310,98)">
+                  <circle class="map-pulse-ring" r="26" fill="#F884BA" opacity="0.34"/>
+                  <circle r="18" fill="#F884BA" stroke="#361C15" stroke-width="2.2"/>
+                  <circle r="6" fill="#361C15"/>
+                </g>
+                <g transform="translate(334,58)">
+                  <rect x="0" y="0" width="166" height="44" rx="14" fill="#361C15"/>
+                  <rect x="-2" y="-2" width="166" height="44" rx="14" fill="#FAF3E8" stroke="#361C15" stroke-width="1.6"/>
+                  <circle cx="20" cy="20" r="11" fill="#F884BA" stroke="#361C15" stroke-width="1.3"/>
+                  <text x="16.5" y="23.5" font-family="DM Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#361C15">☕</text>
+                  <text x="38" y="18" font-family="Playfair Display, Georgia, serif" font-size="12.5" font-weight="700" fill="#361C15">Santamora · 137</text>
+                  <text x="38" y="31" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="600" fill="#1B4D3E">Centro · Fácil estacionar</text>
+                </g>
+              </svg>
+              <div class="map-floating-pill" data-map-badge>📍 Origem: <strong>Centro · ~2 min</strong></div>
+            </div>
+
+            <div class="map-view" data-map-view="embed" hidden>
+              <iframe class="google-map-iframe" title="Localização da Santamora Confeitaria e Café no Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="https://maps.google.com/maps?q=Rua+Ant%C3%B4nio+Zimmermann,+137,+Guaramirim+-+SC&amp;hl=pt-BR&amp;z=16&amp;output=embed"></iframe>
+            </div>
+
+            <div class="map-view map-view-regional" data-map-view="eventos" hidden>
+              <svg class="smart-map-svg regional-sc-svg" viewBox="0 0 620 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa de cobertura regional da Santamora para coffee breaks corporativos e eventos em Santa Catarina">
+                <rect width="620" height="320" fill="#1B4D3E"/>
+                <path d="M510 0 C535 58, 524 110, 548 164 C570 212, 552 268, 575 320 L620 320 L620 0 Z" fill="#153D31"/>
+                <path d="M510 0 C535 58, 524 110, 548 164 C570 212, 552 268, 575 320" stroke="#E6C27A" stroke-opacity="0.35" stroke-width="1.5" fill="none"/>
+                <g stroke="#E6C27A" stroke-opacity="0.42" stroke-width="2" stroke-dasharray="5 6" fill="none">
+                  <path d="M298 148 Q242 132 192 146"/>
+                  <path d="M298 148 Q256 96 218 76"/>
+                  <path d="M298 148 Q266 198 228 224"/>
+                  <path d="M298 148 Q364 102 426 78"/>
+                  <path d="M298 148 Q378 214 456 244"/>
+                </g>
+                <path id="regional-active-arc" class="smart-route-animated" d="M298 148 Q242 132 192 146" stroke="#F884BA" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="7 6" fill="none"/>
+                <g class="sc-node" data-sc-node="schroeder" transform="translate(218,76)">
+                  <circle r="7" fill="#FAF3E8" stroke="#361C15" stroke-width="1.8"/>
+                  <text x="0" y="-13" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FAF3E8">Schroeder &amp; Corupá</text>
+                </g>
+                <g class="sc-node" data-sc-node="jaragua" transform="translate(192,146)">
+                  <circle r="8" fill="#FAF3E8" stroke="#361C15" stroke-width="1.8"/>
+                  <text x="-14" y="4" text-anchor="end" font-family="DM Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#FAF3E8">Jaraguá do Sul</text>
+                </g>
+                <g class="sc-node" data-sc-node="massaranduba" transform="translate(228,224)">
+                  <circle r="7" fill="#FAF3E8" stroke="#361C15" stroke-width="1.8"/>
+                  <text x="0" y="21" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FAF3E8">Massaranduba</text>
+                </g>
+                <g class="sc-node" data-sc-node="joinville" transform="translate(426,78)">
+                  <circle r="9" fill="#FAF3E8" stroke="#361C15" stroke-width="1.8"/>
+                  <text x="15" y="4" font-family="DM Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FAF3E8">Joinville</text>
+                </g>
+                <g class="sc-node" data-sc-node="blumenau" transform="translate(456,244)">
+                  <circle r="8" fill="#FAF3E8" stroke="#361C15" stroke-width="1.8"/>
+                  <text x="0" y="22" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FAF3E8">Blumenau · Vale &amp; Litoral</text>
+                </g>
+                <g transform="translate(298,148)">
+                  <circle class="map-pulse-ring" r="24" fill="#F884BA" opacity="0.32"/>
+                  <circle r="14" fill="#F884BA" stroke="#FAF3E8" stroke-width="2.2"/>
+                  <circle r="5" fill="#361C15"/>
+                  <rect x="-64" y="20" width="128" height="24" rx="12" fill="#FAF3E8" stroke="#361C15" stroke-width="1.4"/>
+                  <text x="0" y="35.5" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#361C15">ATELIÊ SANTAMORA</text>
+                </g>
+              </svg>
+              <div class="map-floating-pill map-floating-pill-dark" data-regional-badge>✦ Cobertura SC: <strong>Coffee break, kits &amp; celebrações</strong></div>
+            </div>
+          </div>
+
+          <div class="map-card-footer">
+            <p class="chips-kicker" data-chips-prompt>DE ONDE VOCÊ VEM? VEJA O TEMPO E TRACE SUA ROTA:</p>
+            <div class="city-chips" role="group" aria-label="Cidades de referência em Santa Catarina">
+              <button class="city-chip is-active" type="button" data-city-chip="centro">Centro · 2 min</button>
+              <button class="city-chip" type="button" data-city-chip="jaragua">Jaraguá do Sul · ~12 min</button>
+              <button class="city-chip" type="button" data-city-chip="schroeder">Schroeder · ~15 min</button>
+              <button class="city-chip" type="button" data-city-chip="massaranduba">Massaranduba · ~18 min</button>
+              <button class="city-chip" type="button" data-city-chip="joinville">Joinville · ~35 min</button>
+              <button class="city-chip" type="button" data-city-chip="blumenau">Blumenau &amp; Litoral · ~55 min</button>
+            </div>
+            <div class="route-insight-bar">
+              <p data-route-insight>No coração do Centro, com estacionamento tranquilo para sua pausa ou retirada rápida de encomendas.</p>
+              <a class="route-quick-cta" data-route-quick-cta href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Ant%C3%B4nio+Zimmermann,+137,+Guaramirim,+SC" target="_blank" rel="noopener noreferrer">Abrir rota <span>↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="wave wave-cream-to-pink" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 44 C180 14 300 76 480 46 S780 14 960 46 S1260 75 1440 40 V90 H0Z"/></svg></div>
 
     <section class="closing-cta" id="pedido">
       <div class="container closing-inner"><p class="eyebrow">DO SEU JEITO, NO SEU MOMENTO</p><h2>Qual vai ser<br><em>o seu pedido?</em></h2><p>Escolha seu próximo doce favorito ou planeje um coffee break impecável com a Santamora.</p><a class="button button-dark" href="#orcador" data-order-open="rapido">Falar com a Santamora <span>↗</span></a></div>
-      <div class="desire-marquee" role="region" aria-label="Vitrine de doces, cafés e encomendas Santamora">
+      <div class="desire-marquee" aria-hidden="true">
         <div class="desire-track"><div class="desire-group">
-          <article class="desire-card"><img src="assets/vitrine-cookies.jpg" alt="Cookies artesanais com gotas de chocolate" loading="lazy"><a class="desire-order-cta" data-desire-item="cookies artesanais" target="_blank" rel="noopener noreferrer">Pedir este item <span>↗</span></a></article>
-          <article class="desire-card"><img src="assets/vitrine-bolo-morango.jpg" alt="Bolo artesanal de morango decorado" loading="lazy"><a class="desire-order-cta" data-desire-item="bolo artesanal de morango" target="_blank" rel="noopener noreferrer">Pedir este item <span>↗</span></a></article>
-          <article class="desire-card"><img src="assets/vitrine-caixa-presente.jpg" alt="Caixa de doces preparada para presentear" loading="lazy"><a class="desire-order-cta" data-desire-item="caixa presenteável de doces" target="_blank" rel="noopener noreferrer">Pedir este item <span>↗</span></a></article>
-          <article class="desire-card"><img src="assets/vitrine-croissant-recheado.jpg" alt="Croissant recheado com morangos e chocolate" loading="lazy"><a class="desire-order-cta" data-desire-item="croissant recheado" target="_blank" rel="noopener noreferrer">Pedir este item <span>↗</span></a></article>
-          <article class="desire-card"><img src="assets/mesa-panorama.webp" alt="Mesa farta de doces e café para compartilhar" loading="lazy"><a class="desire-order-cta" data-desire-item="mesa de doces e café para compartilhar" target="_blank" rel="noopener noreferrer">Pedir este item <span>↗</span></a></article>
-          <article class="desire-card"><img src="assets/vitrine-torta-morango.jpg" alt="Torta artesanal de morango" loading="lazy"><a class="desire-order-cta" data-desire-item="torta artesanal de morango" target="_blank" rel="noopener noreferrer">Pedir este item <span>↗</span></a></article>
-          <article class="desire-card"><img src="assets/vitrine-bolo-chocolate.jpg" alt="Bolo de chocolate com cobertura cremosa" loading="lazy"><a class="desire-order-cta" data-desire-item="bolo de chocolate" target="_blank" rel="noopener noreferrer">Pedir este item <span>↗</span></a></article>
-          <article class="desire-card"><img src="assets/vitrine-brigadeiros.jpg" alt="Brigadeiros artesanais preparados à mão" loading="lazy"><a class="desire-order-cta" data-desire-item="brigadeiros artesanais" target="_blank" rel="noopener noreferrer">Pedir este item <span>↗</span></a></article>
-          <article class="desire-card"><img src="assets/vitrine-cafe-doce.jpg" alt="Café cremoso servido com sobremesa" loading="lazy"><a class="desire-order-cta" data-desire-item="café cremoso" target="_blank" rel="noopener noreferrer">Pedir este item <span>↗</span></a></article>
-          <article class="desire-card"><img src="assets/vitrine-docinhos.jpg" alt="Docinhos finos para mesa de festa" loading="lazy"><a class="desire-order-cta" data-desire-item="doces finos para festa" target="_blank" rel="noopener noreferrer">Pedir este item <span>↗</span></a></article>
-          <article class="desire-card"><img src="assets/vitrine-croissant-sanduiche.jpg" alt="Croissant artesanal servido como lanche" loading="lazy"><a class="desire-order-cta" data-desire-item="croissant artesanal salgado" target="_blank" rel="noopener noreferrer">Pedir este item <span>↗</span></a></article>
-          <article class="desire-card"><img src="assets/vitrine-bolo-celebracao.jpg" alt="Bolo decorado para uma celebração especial" loading="lazy"><a class="desire-order-cta" data-desire-item="bolo decorado para celebração" target="_blank" rel="noopener noreferrer">Pedir este item <span>↗</span></a></article>
+          <div class="desire-card"><img src="assets/vitrine-cookies.jpg" alt="" decoding="async"></div>
+          <div class="desire-card"><img src="assets/vitrine-bolo-morango.jpg" alt="" decoding="async"></div>
+          <div class="desire-card"><img src="assets/vitrine-caixa-presente.jpg" alt="" decoding="async"></div>
+          <div class="desire-card"><img src="assets/vitrine-croissant-recheado.jpg" alt="" decoding="async"></div>
+          <div class="desire-card"><img src="assets/mesa-panorama.webp" alt="" decoding="async"></div>
+          <div class="desire-card"><img src="assets/vitrine-torta-morango.jpg" alt="" decoding="async"></div>
+          <div class="desire-card"><img src="assets/vitrine-bolo-chocolate.jpg" alt="" decoding="async"></div>
+          <div class="desire-card"><img src="assets/vitrine-brigadeiros.jpg" alt="" decoding="async"></div>
+          <div class="desire-card"><img src="assets/vitrine-cafe-doce.jpg" alt="" decoding="async"></div>
+          <div class="desire-card"><img src="assets/vitrine-docinhos.jpg" alt="" decoding="async"></div>
+          <div class="desire-card"><img src="assets/vitrine-croissant-sanduiche.jpg" alt="" decoding="async"></div>
+          <div class="desire-card"><img src="assets/vitrine-bolo-celebracao.jpg" alt="" decoding="async"></div>
         </div></div>
       </div>
       <div class="desire-photo-wash" aria-hidden="true"></div>
@@ -209,7 +424,7 @@
     <div class="wave wave-pink-to-cream" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 48 C180 74 300 18 480 48 S780 78 960 48 S1260 20 1440 52 V90 H0Z"/></svg></div>
   </main>
 
-  <footer class="site-footer"><div class="container footer-top"><a class="footer-brand" href="#inicio"><img src="assets/santamora-logo-oficial.jpg" alt="Mascote Santamora"><span>Santamora<small>Confeitaria &amp; Café</small></span></a><p>Um café, um doce e um motivo<br>para deixar o dia mais gostoso.</p><div class="footer-links"><a href="#orcador" data-order-open="rapido">Cardápio</a><a href="#orcador" data-order-open="festa">Eventos</a><a href="#orcador" data-order-open="empresa">Coffee break</a><a href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener">Instagram ↗</a></div><a class="footer-whats" href="#orcador" data-order-open="rapido">Montar pedido <span>↗</span></a></div><div class="container footer-bottom"><span>© <span id="year">2026</span> Santamora Confeitaria &amp; Café</span><span>Feito com carinho em Guaramirim, SC</span></div></footer>
-  <script src="assets/santamora.js?v=13" defer></script>
+  <footer class="site-footer"><div class="container footer-top"><a class="footer-brand" href="#inicio"><img src="assets/santamora-logo-oficial.jpg" alt="Mascote Santamora"><span>Santamora<small>Confeitaria &amp; Café</small></span></a><p>Um café, um doce e um motivo<br>para deixar o dia mais gostoso.</p><div class="footer-links"><a href="#orcador" data-order-open="rapido">Cardápio</a><a href="#orcador" data-order-open="festa">Eventos</a><a href="#orcador" data-order-open="empresa">Coffee break</a><a href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener">Instagram ↗</a></div><a class="footer-whats" href="#orcador" data-order-open="rapido">Montar pedido <span>↗</span></a></div><div class="container footer-bottom"><span>© <span id="year">2026</span> Santamora Confeitaria &amp; Café</span><span>Feito com carinho em Santa Catarina</span></div></footer>
+  <script src="assets/santamora.js?v=16" defer></script>
 </body>
 </html>

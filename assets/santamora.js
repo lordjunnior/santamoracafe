@@ -20,14 +20,8 @@
   const desireTrack = document.querySelector('.desire-track');
   const desireGroup = desireTrack?.querySelector('.desire-group');
   if (desireTrack && desireGroup) {
-    desireGroup.querySelectorAll('[data-desire-item]').forEach((link) => {
-      const item = link.dataset.desireItem;
-      const message = `Olá, Santamora! Vi a vitrine do site e quero pedir ${item}. Pode me informar os sabores disponíveis, valores e como retirar?`;
-      link.href = `https://wa.me/5547996423875?text=${encodeURIComponent(message)}`;
-    });
     const duplicate = desireGroup.cloneNode(true);
     duplicate.setAttribute('aria-hidden', 'true');
-    duplicate.querySelectorAll('a').forEach((link) => link.setAttribute('tabindex', '-1'));
     desireTrack.append(duplicate);
   }
 
@@ -57,18 +51,19 @@
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
     const values = new FormData(form);
-    const [year, month, day] = String(values.get('event-date')).split('-');
+    const rawDate = String(values.get('event-date') || '');
+    const formattedEventDate = rawDate.includes('-') ? rawDate.split('-').reverse().join('/') : (rawDate || 'A definir');
     const message = [
       'Olá, Santamora! Quero solicitar uma proposta de coffee break/evento.',
       '',
       `Empresa: ${values.get('company')}`,
       `Tipo de evento: ${values.get('event-type')}`,
       `Quantidade de pessoas: ${values.get('guests')}`,
-      `Data: ${day}/${month}/${year}`,
+      `Data: ${formattedEventDate}`,
       '',
       'Vim pelo site e gostaria de conversar sobre opções.'
     ].join('\n');
-    window.open(`https://wa.me/5547996423875?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/5547996433875?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   });
 
   const orderTabs = [...document.querySelectorAll('[data-order-tab]')];
@@ -259,9 +254,11 @@
   const buildOrderMessage = () => {
     const lines = ['Olá, Santamora! Vim pelo site e quero conversar sobre um pedido.', ''];
     if (activeOrder === 'rapido') {
+      const quickItems = getQuickItems();
       lines[0] = 'Olá, Santamora! Quero consultar disponibilidade e fazer um pedido de doces e cafés.';
       lines.push('Meu pedido:');
-      getQuickItems().forEach((item) => lines.push(`• ${item.quantity} × ${item.name}`));
+      if (quickItems.length) quickItems.forEach((item) => lines.push(`• ${item.quantity} × ${item.name}`));
+      else lines.push('• Quero conhecer as opções disponíveis hoje na vitrine');
       lines.push('', 'Pode me informar os sabores disponíveis, valores e como retirar?');
     } else if (activeOrder === 'caixa') {
       const size = document.querySelector('[name="box-size"]:checked')?.value || 'A definir';
@@ -291,11 +288,283 @@
   };
 
   summary?.querySelector('[data-order-submit]')?.addEventListener('click', () => {
-    const url = `https://wa.me/5547996423875?text=${encodeURIComponent(buildOrderMessage())}`;
+    const url = `https://wa.me/5547996433875?text=${encodeURIComponent(buildOrderMessage())}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   });
 
   updateSummary();
+
+  // Concierge Santamora: Status ao vivo (fuso Brasília), Relógio do Desejo e Mapa Inteligente SC
+  const updateConciergeClock = () => {
+    const statusPill = document.querySelector('[data-live-status]');
+    const statusText = document.querySelector('[data-live-status-text]');
+    const desireKicker = document.querySelector('[data-desire-kicker]');
+    const desireText = document.querySelector('[data-desire-text]');
+    if (!statusPill || !statusText) return;
+
+    let weekday = 'Mon';
+    let hour = 14;
+    let minute = 0;
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Sao_Paulo',
+        weekday: 'short',
+        hour: 'numeric',
+        minute: 'numeric',
+        hour12: false
+      }).formatToParts(new Date());
+      weekday = parts.find((p) => p.type === 'weekday')?.value || 'Mon';
+      hour = Number(parts.find((p) => p.type === 'hour')?.value ?? 14) % 24;
+      minute = Number(parts.find((p) => p.type === 'minute')?.value ?? 0);
+    } catch {
+      const now = new Date();
+      weekday = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][now.getDay()];
+      hour = now.getHours();
+      minute = now.getMinutes();
+    }
+
+    const isSunday = weekday === 'Sun';
+    const totalMinutes = hour * 60 + minute;
+    const isOpen = !isSunday && totalMinutes >= 9 * 60 && totalMinutes < 19 * 60;
+    const closingSoon = isOpen && totalMinutes >= 18 * 60;
+
+    statusPill.classList.toggle('is-closed', !isOpen);
+    if (isOpen) {
+      statusText.textContent = closingSoon
+        ? 'Aberta agora · última hora do café fresquinho (até 19h)'
+        : 'Aberta agora · café passado na hora até 19h';
+    } else if (isSunday || (weekday === 'Sat' && totalMinutes >= 19 * 60)) {
+      statusText.textContent = 'Abre segunda às 9h · encomendas ativas no WhatsApp';
+    } else if (totalMinutes < 9 * 60) {
+      statusText.textContent = 'Abre hoje às 9h · fornada preparando o seu café';
+    } else {
+      statusText.textContent = 'Abre amanhã às 9h · encomendas ativas no WhatsApp';
+    }
+
+    if (desireKicker && desireText) {
+      if (!isSunday && hour >= 6 && hour < 12) {
+        desireKicker.textContent = 'RITUAL DA MANHÃ • FORNADA & ESPRESSO';
+        desireText.textContent = 'Comece o dia com croissant folhado dourado, pão de queijo quentinho e café passado na hora — ou programe o coffee break da sua equipe.';
+      } else if (!isSunday && hour >= 12 && hour < 19) {
+        desireKicker.textContent = 'PAUSA DA TARDE • VITRINE COMPLETA';
+        desireText.textContent = 'A melhor hora para uma fatia generosa de bolo artesanal, um mocaccino cremoso ou para retirar sua caixa presenteável sem fila.';
+      } else {
+        desireKicker.textContent = 'PLANEJE SEU PRÓXIMO ENCONTRO • CAFÉ & EVENTOS SC';
+        desireText.textContent = 'Deixe sua encomenda engatilhada para retirar na casa ou solicite uma proposta de coffee break e doces finos para sua cidade em SC.';
+      }
+    }
+  };
+  updateConciergeClock();
+
+  const copyBtn = document.querySelector('[data-copy-address]');
+  copyBtn?.addEventListener('click', async () => {
+    const address = copyBtn.getAttribute('data-copy-address') || 'Rua Antônio Zimmermann, 137 - Centro, Guaramirim - SC';
+    try {
+      await navigator.clipboard.writeText(address);
+    } catch {
+      const temp = document.createElement('textarea');
+      temp.value = address;
+      document.body.append(temp);
+      temp.select();
+      document.execCommand('copy');
+      temp.remove();
+    }
+    copyBtn.textContent = 'Endereço copiado ✓';
+    copyBtn.classList.add('is-copied');
+    window.setTimeout(() => {
+      copyBtn.textContent = 'Copiar endereço';
+      copyBtn.classList.remove('is-copied');
+    }, 2400);
+  });
+
+  const cityRoutes = {
+    centro: {
+      name: 'Guaramirim',
+      badge: 'Centro · ~2 min',
+      originQuery: '',
+      path: 'M232 148 C264 148, 286 124, 310 98',
+      originXY: [232, 148],
+      arc: 'M298 148 Q242 132 192 146',
+      visitCopy: 'No coração do Centro, com estacionamento tranquilo na porta para sua pausa ou retirada expressa.',
+      eventCopy: 'Atendimento local completo para empresas, clínicas, escritórios e celebrações com entrega pontual.'
+    },
+    jaragua: {
+      name: 'Jaraguá do Sul',
+      badge: 'Jaraguá do Sul · ~12 min',
+      originQuery: 'Jaraguá do Sul, SC',
+      path: 'M46 228 C126 194, 214 176, 310 98',
+      originXY: [46, 228],
+      arc: 'M298 148 Q242 132 192 146',
+      visitCopy: 'Apenas ~12 min via BR-280: um pulo rápido para buscar seu bolo favorito ou tomar um café especial.',
+      eventCopy: 'Rota diária para Jaraguá do Sul: coffee breaks corporativos, kits individuais e mesas de festa.'
+    },
+    schroeder: {
+      name: 'Schroeder',
+      badge: 'Schroeder · ~15 min',
+      originQuery: 'Schroeder, SC',
+      path: 'M158 26 C158 76, 232 98, 310 98',
+      originXY: [158, 26],
+      arc: 'M298 148 Q256 96 218 76',
+      visitCopy: 'Cerca de ~15 min de trajeto leve até o Centro — ideal para adoçar a tarde ou retirar encomendas.',
+      eventCopy: 'Atendemos Schroeder e Corupá com bolos sob encomenda, doces finos e coffee breaks empresariais.'
+    },
+    massaranduba: {
+      name: 'Massaranduba',
+      badge: 'Massaranduba · ~18 min',
+      originQuery: 'Massaranduba, SC',
+      path: 'M310 246 C310 198, 310 146, 310 98',
+      originXY: [310, 246],
+      arc: 'M298 148 Q266 198 228 224',
+      visitCopy: 'Acesso direto em ~18 min para conhecer nossa vitrine fresca ou retirar caixas presenteáveis.',
+      eventCopy: 'Cobertura completa para eventos corporativos, aniversários e casamentos em Massaranduba.'
+    },
+    joinville: {
+      name: 'Joinville',
+      badge: 'Joinville · ~35 min',
+      originQuery: 'Joinville, SC',
+      path: 'M582 64 C496 96, 408 98, 310 98',
+      originXY: [582, 64],
+      arc: 'M298 148 Q364 102 426 78',
+      visitCopy: 'Acesso rápido (~35 min via BR-101 / BR-280) para uma experiência de confeitaria artesanal que vale o passeio.',
+      eventCopy: 'Atendimento B2B e social em Joinville: coffee breaks com nota fiscal, kits personalizados e casamentos.'
+    },
+    blumenau: {
+      name: 'Blumenau e Litoral SC',
+      badge: 'Vale & Litoral · ~55 min',
+      originQuery: 'Blumenau, SC',
+      path: 'M556 226 C468 194, 390 152, 310 98',
+      originXY: [556, 226],
+      arc: 'M298 148 Q378 214 456 244',
+      visitCopy: 'Na rota entre o Vale e o Litoral Norte (~55 min) — parada deliciosa para café coado e doces feitos à mão.',
+      eventCopy: 'Projetos sob medida para casamentos, confraternizações e eventos no Vale Europeu e Litoral Norte de SC.'
+    }
+  };
+
+  let activeMapMode = 'visita';
+  let activeCityKey = 'centro';
+  let embedActive = false;
+
+  const mapTabs = [...document.querySelectorAll('[data-map-tab]')];
+  const mapViews = [...document.querySelectorAll('[data-map-view]')];
+  const embedToggle = document.querySelector('[data-toggle-google-embed]');
+  const cityChips = [...document.querySelectorAll('[data-city-chip]')];
+  const scNodes = [...document.querySelectorAll('[data-sc-node]')];
+  const routeLine = document.querySelector('#smart-route-line');
+  const routeHalo = document.querySelector('#smart-route-halo');
+  const originGroup = document.querySelector('#smart-origin-group');
+  const regionalArc = document.querySelector('#regional-active-arc');
+  const mapBadge = document.querySelector('[data-map-badge]');
+  const regionalBadge = document.querySelector('[data-regional-badge]');
+  const chipsPrompt = document.querySelector('[data-chips-prompt]');
+  const routeInsight = document.querySelector('[data-route-insight]');
+  const routeQuickCta = document.querySelector('[data-route-quick-cta]');
+  const mainMapsBtn = document.querySelector('[data-route-maps]');
+
+  const renderConciergeMap = () => {
+    const city = cityRoutes[activeCityKey] || cityRoutes.centro;
+    const dest = encodeURIComponent('Rua Antônio Zimmermann, 137, Guaramirim, SC');
+    const mapsUrl = city.originQuery
+      ? `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(city.originQuery)}&destination=${dest}`
+      : `https://www.google.com/maps/dir/?api=1&destination=${dest}`;
+
+    if (mainMapsBtn) mainMapsBtn.href = mapsUrl;
+
+    cityChips.forEach((chip) => chip.classList.toggle('is-active', chip.dataset.cityChip === activeCityKey));
+    scNodes.forEach((node) => node.classList.toggle('is-active', node.dataset.scNode === activeCityKey || (activeCityKey === 'centro' && node.dataset.scNode === 'jaragua')));
+
+    if (routeLine) routeLine.setAttribute('d', city.path);
+    if (routeHalo) routeHalo.setAttribute('d', city.path);
+    if (originGroup) originGroup.setAttribute('transform', `translate(${city.originXY[0]},${city.originXY[1]})`);
+    if (regionalArc) regionalArc.setAttribute('d', city.arc);
+    if (mapBadge) mapBadge.innerHTML = `📍 Origem: <strong>${city.badge}</strong>`;
+    if (regionalBadge) regionalBadge.innerHTML = `✦ Rota SC: <strong>${city.name}</strong>`;
+
+    mapTabs.forEach((tab) => {
+      const selected = tab.dataset.mapTab === activeMapMode;
+      tab.classList.toggle('is-active', selected);
+      tab.setAttribute('aria-selected', String(selected));
+    });
+
+    if (embedToggle) {
+      embedToggle.hidden = activeMapMode !== 'visita';
+      embedToggle.setAttribute('aria-pressed', String(embedActive));
+      embedToggle.textContent = embedActive ? 'Voltar ao mapa editorial ↺' : 'Google Maps ao vivo ⊞';
+    }
+
+    const visibleView = activeMapMode === 'eventos' ? 'eventos' : (embedActive ? 'embed' : 'visita');
+    mapViews.forEach((view) => {
+      const show = view.dataset.mapView === visibleView;
+      view.hidden = !show;
+      view.classList.toggle('is-active', show);
+      if (show && visibleView === 'embed') {
+        const iframe = view.querySelector('iframe[data-src]');
+        if (iframe && !iframe.getAttribute('src')) iframe.setAttribute('src', iframe.dataset.src);
+      }
+    });
+
+    if (activeMapMode === 'visita') {
+      if (chipsPrompt) chipsPrompt.textContent = 'DE ONDE VOCÊ VEM? VEJA O TEMPO E TRACE SUA ROTA:';
+      if (routeInsight) routeInsight.textContent = city.visitCopy;
+      if (routeQuickCta) {
+        routeQuickCta.href = mapsUrl;
+        routeQuickCta.target = '_blank';
+        routeQuickCta.rel = 'noopener noreferrer';
+        routeQuickCta.innerHTML = city.originQuery ? `Rota de ${city.name.split(' ')[0]} <span>↗</span>` : 'Abrir rota <span>↗</span>';
+      }
+    } else {
+      if (chipsPrompt) chipsPrompt.textContent = 'SELECIONE A CIDADE DO SEU EVENTO OU EMPRESA EM SC:';
+      if (routeInsight) routeInsight.textContent = city.eventCopy;
+      if (routeQuickCta) {
+        routeQuickCta.href = '#orcador';
+        routeQuickCta.removeAttribute('target');
+        routeQuickCta.removeAttribute('rel');
+        routeQuickCta.innerHTML = `Cotar em ${city.name.split(' ')[0]} <span>↗</span>`;
+      }
+    }
+  };
+
+  mapTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      activeMapMode = tab.dataset.mapTab;
+      if (activeMapMode === 'eventos' && activeCityKey === 'centro') activeCityKey = 'jaragua';
+      renderConciergeMap();
+    });
+  });
+
+  embedToggle?.addEventListener('click', () => {
+    embedActive = !embedActive;
+    renderConciergeMap();
+  });
+
+  cityChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      activeCityKey = chip.dataset.cityChip;
+      renderConciergeMap();
+    });
+  });
+
+  scNodes.forEach((node) => {
+    node.addEventListener('click', () => {
+      activeCityKey = node.dataset.scNode;
+      renderConciergeMap();
+    });
+  });
+
+  routeQuickCta?.addEventListener('click', (event) => {
+    if (activeMapMode !== 'eventos') return;
+    event.preventDefault();
+    const city = cityRoutes[activeCityKey] || cityRoutes.jaragua;
+    const companyTab = orderTabs.find((tab) => tab.dataset.orderTab === 'empresa');
+    companyTab?.click();
+    const cityInput = document.querySelector('#company-city');
+    if (cityInput) {
+      cityInput.value = city.name;
+      cityInput.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    document.querySelector('#orcador')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  renderConciergeMap();
 
   const year = document.querySelector('#year');
   if (year) year.textContent = new Date().getFullYear();
