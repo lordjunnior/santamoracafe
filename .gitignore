@@ -1,0 +1,9 @@
+API-KEY/
+output/
+node_modules/
+*.mp4
+/*.jpg
+/santamora_site.html
+/compose-carrosseis.mjs
+/generate-nano-banana.mjs
+/extract-assets.mjs
