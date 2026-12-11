@@ -61,7 +61,6 @@
   const orderPanels = [...document.querySelectorAll('[data-order-panel]')];
   const summary = document.querySelector('#order-summary');
   let activeOrder = 'rapido';
-  let companyGuestsTouched = false;
 
   const formatDate = (value) => {
     if (!value) return 'A definir';
@@ -70,6 +69,7 @@
   };
 
   const valueOf = (selector) => document.querySelector(selector)?.value.trim() || '';
+  const checkedValue = (name) => document.querySelector(`[name="${name}"]:checked`)?.value || '';
   const getQuickItems = () => [...document.querySelectorAll('.quick-item')]
     .map((item) => ({ name: item.dataset.product, quantity: Number(item.querySelector('[data-quantity]').value) }))
     .filter((item) => item.quantity > 0);
@@ -81,42 +81,56 @@
   const currentOrder = () => {
     if (activeOrder === 'rapido') {
       const items = getQuickItems();
-      const count = items.reduce((sum, item) => sum + item.quantity, 0); return { ready: items.length > 0, title: count === 1 ? "1 item selecionado" : count + " itens selecionados", detail: items.map((item) => `${item.quantity}× ${item.name}`).join(' · ') };
+      const count = items.reduce((sum, item) => sum + item.quantity, 0); return { title: count ? `${count} ${count === 1 ? 'item' : 'itens'} na seleção` : 'Escolha seus doces e cafés', items: items.map((item) => `${item.quantity} × ${item.name}`) };
     }
     if (activeOrder === 'caixa') {
       const size = document.querySelector('[name="box-size"]:checked')?.value || '';
       const items = getBoxItems();
       const note = valueOf('#gift-note');
       const total = items.reduce((sum, item) => sum + item.quantity, 0);
-      const ready = Boolean(size || items.length || note);
-      const detail = size ? (total === Number(size) ? `Caixa completa · ${total} unidades` : total ? `${total} de ${size} unidades · faltam ${Number(size) - total}` : `Escolha até ${size} doces`) : `${total} unidade${total === 1 ? '' : 's'} escolhida${total === 1 ? '' : 's'} · escolha o tamanho`;
-      return { ready, title: size ? `Caixa com ${size} unidades` : 'Sua caixa presenteável', detail: `${detail}${note ? ' · cartão personalizado' : ''}` };
+      const itemsSummary = items.map((item) => `${item.quantity} × ${item.name}`);
+      itemsSummary.unshift(size ? `Caixa para ${size} unidades · ${total} selecionadas` : 'Escolha uma caixa de 4, 6 ou 12 unidades');
+      if (note) itemsSummary.push(`Cartão: ${note}`);
+      return { title: size ? `Caixa presente · ${size} unidades` : 'Monte sua caixa presente', items: itemsSummary };
     }
     if (activeOrder === 'empresa') {
       const guests = document.querySelector('#company-guests').value;
       const company = valueOf('#company-name');
       const city = valueOf('#company-city');
-      const date = valueOf('#company-event-date');
       const format = document.querySelector('[name="service-format"]:checked')?.value || '';
-      const ready = Boolean(companyGuestsTouched || company || city || date || format);
       const amount = Number(guests) >= 300 ? '300+' : guests;
-      return { ready, title: `Orçamento: coffee break para ${amount} pessoas`, detail: [company, city, format].filter(Boolean).join(' · ') || 'Informe os detalhes do encontro no WhatsApp' };
+      const date = valueOf('#company-event-date');
+      return { title: `Coffee break · ${amount} pessoas`, items: [company && `Empresa: ${company}`, format && `Formato: ${format}`, city && `Cidade: ${city}`, date && `Data: ${formatDate(date)}`].filter(Boolean) };
     }
-    const type = valueOf('#celebration-type');
+    const type = checkedValue('celebration-type');
     const guests = valueOf('#celebration-guests');
     const date = valueOf('#celebration-date');
     const services = [...document.querySelectorAll('[name="celebration-service"]:checked')].map((item) => item.value);
-    const ready = Boolean(type || guests || date || services.length);
-    return { ready, title: type ? `Orçamento: ${type.toLowerCase()}` : 'Planejamento de festa', detail: [guests ? `${guests} convidados` : '', services.join(', ')].filter(Boolean).join(' · ') || 'Conte o que está imaginando para sua festa' };
+    return { title: type ? `${type} · proposta sob medida` : 'Planeje sua celebração', items: [guests && `${guests} convidados`, date && `Data: ${formatDate(date)}`, ...services].filter(Boolean) };
   };
 
   const updateSummary = () => {
     if (!summary) return;
     const order = currentOrder();
-    summary.hidden = !order.ready;
-    if (!order.ready) return;
-    summary.querySelector('[data-summary-title]').textContent = order.title;
-    summary.querySelector('[data-summary-detail]').textContent = order.detail;
+    const desiredDate = valueOf('#order-desired-date');
+    const observation = valueOf('#order-observation');
+    const heading = summary.querySelector('[data-summary-detail]');
+    const list = summary.querySelector('[data-order-items]');
+    if (heading) heading.textContent = order.title;
+    if (!list) return;
+    list.replaceChildren();
+    const lines = [...order.items];
+    if (desiredDate) lines.push(`Data desejada: ${formatDate(desiredDate)}`);
+    if (observation) lines.push(`Observação: ${observation}`);
+    if (!lines.length) lines.push('Escolha uma aba e comece a montar.');
+    lines.forEach((line) => {
+      const item = document.createElement('li');
+      item.textContent = line;
+      if (line === 'Escolha uma aba e comece a montar.') item.className = 'receipt-empty';
+      list.append(item);
+    });
+    document.querySelectorAll('.quick-item').forEach((item) => item.classList.toggle('is-selected', Number(item.querySelector('[data-quantity]')?.value) > 0));
+    document.querySelectorAll('.flavor-row').forEach((row) => row.classList.toggle('is-selected', Number(row.querySelector('[data-box-quantity]')?.value) > 0));
   };
 
   const updateBoxCapacity = () => {
@@ -216,7 +230,6 @@
 
   const companyGuests = document.querySelector('#company-guests');
   companyGuests?.addEventListener('input', () => {
-    companyGuestsTouched = true;
     const output = document.querySelector('#company-guests-output');
     if (output) output.textContent = Number(companyGuests.value) >= 300 ? '300+ pessoas' : `${companyGuests.value} pessoas`;
     updateSummary();
@@ -226,6 +239,8 @@
     panel.addEventListener('input', updateSummary);
     panel.addEventListener('change', updateSummary);
   });
+  document.querySelector('#order-desired-date')?.addEventListener('input', updateSummary);
+  document.querySelector('#order-observation')?.addEventListener('input', updateSummary);
 
   const buildOrderMessage = () => {
     const lines = ['Olá, Santamora! Vim pelo site e quero conversar sobre um pedido.', ''];
@@ -252,8 +267,12 @@
     } else {
       const services = [...document.querySelectorAll('[name="celebration-service"]:checked')].map((item) => item.value);
       lines[0] = 'Olá, Santamora! Quero conversar sobre doces e bolo para uma celebração.';
-      lines.push(`Evento: ${valueOf('#celebration-type') || 'A definir'}`, `Convidados: ${valueOf('#celebration-guests') || 'A definir'}`, `Data: ${formatDate(valueOf('#celebration-date'))}`, `Tenho interesse em: ${services.length ? services.join(', ') : 'Quero conhecer as opções'}`, '', 'Podem me ajudar a planejar uma proposta para essa data?');
+      lines.push(`Evento: ${checkedValue('celebration-type') || 'A definir'}`, `Convidados: ${valueOf('#celebration-guests') || 'A definir'}`, `Data: ${formatDate(valueOf('#celebration-date'))}`, `Tenho interesse em: ${services.length ? services.join(', ') : 'Quero conhecer as opções'}`, '', 'Podem me ajudar a planejar uma proposta para essa data?');
     }
+    const desiredDate = valueOf('#order-desired-date');
+    const observation = valueOf('#order-observation');
+    if (desiredDate) lines.push(`Data desejada: ${formatDate(desiredDate)}`);
+    if (observation) lines.push(`Observação: ${observation}`);
     return lines.join('\n');
   };
 

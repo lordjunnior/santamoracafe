@@ -17,8 +17,8 @@
   <link rel="apple-touch-icon" href="assets/favicon.png?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Pacifico&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/santamora.css?v=13">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Pacifico&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/santamora.css?v=15">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Bakery","name":"Santamora Confeitaria & Café","telephone":"+5547996433875","image":"https://santamora-proposta.vercel.app/assets/mesa-panorama.webp","address":{"@type":"PostalAddress","streetAddress":"Rua Antônio Zimmermann, 137","addressLocality":"Guaramirim","addressRegion":"SC","addressCountry":"BR"},"sameAs":["https://www.instagram.com/santamoracafe/"]}
   </script>
@@ -72,9 +72,12 @@
     <section class="smart-order section-pad" id="orcador" aria-labelledby="smart-order-title">
       <div class="container">
         <header class="smart-order-heading">
-          <div><p class="eyebrow">DA VONTADE PEQUENA À FESTA INTEIRA</p><h2 id="smart-order-title">Monte seu pedido<br><em>do seu jeito.</em></h2></div>
-          <p>Escolha o que você precisa. A gente organiza os detalhes e leva seu pedido direto para a conversa com a Santamora.</p>
+          <p class="eyebrow">ORÇADOR INTERATIVO SANTAMORA</p>
+          <h2 id="smart-order-title">Monte seu pedido do seu jeito.</h2>
+          <p>Escolha cada detalhe: de um café com doce a uma mesa completa para sua equipe ou celebração.</p>
         </header>
+        <div class="order-layout">
+        <div class="order-main">
         <div class="order-shell">
           <div class="order-tabs" role="tablist" aria-label="Escolha o tipo de pedido">
             <button class="order-tab is-active" id="tab-rapido" type="button" role="tab" aria-selected="true" aria-controls="painel-rapido" data-order-tab="rapido"><span>01</span> Doces &amp; cafés</button>
@@ -129,7 +132,9 @@
             <div class="order-panel-heading"><div><p class="order-kicker">UM DIA GRANDE MERECE DETALHES À ALTURA</p><h3>Vamos sonhar juntos a mesa da sua festa?</h3></div><p>Marque o que imaginou. A Santamora conversa com você para transformar as escolhas em uma proposta.</p></div>
             <div class="event-builder celebration-builder">
               <div class="event-fields">
-                <label class="field-label" for="celebration-type">Qual é a ocasião?<select id="celebration-type" name="celebration-type"><option value="">Escolha o tipo de evento</option><option>Casamento</option><option>Aniversário</option><option>Formatura</option><option>Chá de bebê</option><option>Festa de empresa</option><option>Outra celebração</option></select></label>
+                <fieldset class="event-type-choice"><legend>Qual é a ocasião?</legend><div class="choice-grid">
+                  <label><input type="radio" name="celebration-type" value="Casamento"><span>Casamento</span></label><label><input type="radio" name="celebration-type" value="Aniversário"><span>Aniversário</span></label><label><input type="radio" name="celebration-type" value="Formatura"><span>Formatura</span></label><label><input type="radio" name="celebration-type" value="Chá de bebê"><span>Chá de bebê</span></label><label><input type="radio" name="celebration-type" value="Festa de empresa"><span>Festa de empresa</span></label><label><input type="radio" name="celebration-type" value="Outra celebração"><span>Outra celebração</span></label>
+                </div></fieldset>
                 <label class="field-label" for="celebration-guests">Número de convidados<input id="celebration-guests" name="celebration-guests" type="number" min="1" max="5000" inputmode="numeric" placeholder="Ex.: 80"></label>
                 <label class="field-label" for="celebration-date">Data do evento<input id="celebration-date" name="celebration-date" type="date"></label>
               </div>
@@ -137,9 +142,17 @@
             </div>
           </div>
         </div>
+        </div>
+        <aside class="order-summary order-receipt" id="order-summary" aria-labelledby="receipt-title">
+          <div class="receipt-heading"><p class="eyebrow">SUA COMANDA AO VIVO</p><h3 id="receipt-title">Seu Pedido Santamora</h3><p data-summary-detail>Suas escolhas aparecem aqui enquanto você monta o pedido.</p></div>
+          <ul class="receipt-items" data-order-items><li class="receipt-empty">Escolha uma aba e comece a montar.</li></ul>
+          <div class="receipt-fields"><label class="field-label" for="order-desired-date">Data desejada <small>(opcional)</small><input id="order-desired-date" type="date"></label><label class="field-label" for="order-observation">Observação <small>(opcional)</small><textarea id="order-observation" rows="3" maxlength="240" placeholder="Algum detalhe importante?"></textarea></label></div>
+          <button class="summary-cta" type="button" data-order-submit>Finalizar no WhatsApp <span aria-hidden="true">↗</span></button>
+          <p class="receipt-footnote">A equipe confirma disponibilidade, sabores e valores pelo WhatsApp.</p>
+        </aside>
+        </div>
       </div>
     </section>
-    <div class="order-summary" id="order-summary" aria-live="polite" aria-atomic="true" hidden><div class="order-summary-copy"><span class="summary-mark" aria-hidden="true">✳</span><div><strong data-summary-title>Seu pedido</strong><span data-summary-detail></span></div></div><button class="summary-cta" type="button" data-order-submit>Finalizar no WhatsApp <span aria-hidden="true">↗</span></button></div>
 
     <div class="wave wave-cream-to-pink" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 44 C170 12 290 76 470 48 S760 11 940 48 S1250 77 1440 36 V90 H0Z"/></svg></div>
 
@@ -182,6 +195,6 @@
   </main>
 
   <footer class="site-footer"><div class="container footer-top"><a class="footer-brand" href="#inicio"><img src="assets/santamora-logo-oficial.jpg" alt="Mascote Santamora"><span>Santamora<small>Confeitaria &amp; Café</small></span></a><p>Um café, um doce e um motivo<br>para deixar o dia mais gostoso.</p><div class="footer-links"><a href="#orcador" data-order-open="rapido">Cardápio</a><a href="#orcador" data-order-open="festa">Eventos</a><a href="#orcador" data-order-open="empresa">Coffee break</a><a href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener">Instagram ↗</a></div><a class="footer-whats" href="#orcador" data-order-open="rapido">Montar pedido <span>↗</span></a></div><div class="container footer-bottom"><span>© <span id="year">2026</span> Santamora Confeitaria &amp; Café</span><span>Feito com carinho em Guaramirim, SC</span></div></footer>
-  <script src="assets/santamora.js?v=9" defer></script>
+  <script src="assets/santamora.js?v=12" defer></script>
 </body>
 </html>
