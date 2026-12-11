@@ -1,11 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170" role="img" aria-labelledby="title desc">
   <title id="title">Santa Mora</title><desc id="desc">Marca Santa Mora Confeitaria e Café</desc>
-  <g fill="none" stroke="#552d24" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M74 46c-27 8-41 33-35 58 7 31 43 45 68 26 21-16 18-49-7-56-20-5-39 11-36 29"/>
-    <path d="M77 60c8-16 26-25 42-20M52 95c-15 1-26 10-34 21M93 99c14 1 25 8 34 18"/>
-    <path d="M67 131c8 17 25 27 43 30M84 150c1 14 8 25 20 34"/>
-  </g>
-  <circle cx="83" cy="104" r="8" fill="#ff532e"/><circle cx="112" cy="82" r="8" fill="#d6de67"/>
-  <text x="151" y="116" fill="#552d24" font-family="Georgia,Times New Roman,serif" font-size="88" font-weight="700" letter-spacing="-7">santa mora</text>
-  <text x="156" y="153" fill="#552d24" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="4">CONFEITARIA E CAFÉ</text>
+  <g fill="none" stroke="#552D24" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><circle cx="77" cy="85" r="58"/><path d="M48 92c7 18 25 28 42 22 13-5 20-17 20-31 0-17-13-30-29-30-13 0-24 8-29 19"/><path d="M61 116c10 8 25 9 37 2"/></g>
+  <circle cx="46" cy="47" r="7" fill="#FF532E"/><circle cx="66" cy="34" r="7" fill="#FF532E"/><circle cx="87" cy="34" r="7" fill="#FF532E"/>
+  <text x="158" y="87" fill="#552D24" font-family="Georgia, serif" font-size="68" font-weight="700" letter-spacing="-4">Santa Mora</text>
+  <text x="163" y="122" fill="#552D24" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="4">CONFEITARIA E CAFÉ</text>
 </svg>
