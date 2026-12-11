@@ -121,3 +121,16 @@
 }
 @media(max-width:1024px){.closing-photo{display:none}}
 @media(max-width:760px){.closing-inner .button{padding:14px 25px;font-size:.96rem}}
+
+/* Navegação com altura real para separar links e calda em qualquer viewport. */
+@media(min-width:1101px){
+  .site-header .nav{display:flex;align-items:center;justify-content:center;gap:0;height:82px;padding:0 32px;background:#FAF3E8}
+  .site-header .nav .nav-side{height:100%;flex:0 0 auto;align-items:center;gap:28px;font-size:1.05rem;line-height:1}
+  .site-header .nav .nav-left,.site-header .nav .nav-right{justify-self:auto;padding:0}
+  .site-header .nav .nav-left{margin-right:14px}
+  .site-header .nav .nav-right{margin-left:14px;gap:24px}
+  .site-header .nav .nav-side>a,.site-header .nav .nav-cta{line-height:1;white-space:nowrap}
+  .site-header .nav .brand{flex:0 0 130px;align-self:flex-start;width:130px;height:130px;top:22px;margin:0 12px;z-index:50}
+  .site-header .calda-header{margin-top:68px}
+}
+@media(max-width:1100px){.site-header .nav{height:82px}.site-header .calda-header{margin-top:68px}}
