@@ -124,6 +124,26 @@
       .cover-copy { width:min(100%,490px); align-self:flex-end; padding:22px; }
       .cover-copy h1 { font-size:clamp(2.2rem,7vw,3.3rem); }
     }
+    .hero { display:grid; grid-template:1fr auto / minmax(0,1fr); place-items:stretch; height:auto; min-height:100svh; margin:0; }
+    .hero > .wrap { min-width:0; height:auto; min-height:0; width:100%; margin:0; padding:160px clamp(20px,5vw,112px) 36px; }
+    .hero > .ticker { position:relative; inset:auto; width:100%; }
+    .cover-copy { position:relative; z-index:1; width:min(52%,720px); padding:clamp(24px,2.5vw,42px); }
+    .cover-copy h1 { font-size:clamp(2.25rem,min(3.6vw,6.5vh),4.5rem); }
+    header .nav { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); grid-template-rows:85px; gap:0; }
+    header .animated-logo { align-self:start; }
+    @media(max-width:1100px) {
+      header .nav-left,header .nav-right { gap:12px; padding-inline:10px; }
+    }
+    @media(max-width:860px) {
+      .hero > .wrap { padding:clamp(200px,30svh,300px) 16px 18px; }
+      .cover-copy { width:min(100%,530px); padding:20px; }
+      .cover-actions { gap:6px 16px; }
+    }
+    @media(min-width:861px) and (max-height:800px) {
+      .hero > .wrap { padding-block:145px 20px; }
+      .cover-copy { width:min(60%,720px); padding:20px 28px; }
+      .cover-copy h1 { margin:.2em 0; }
+    }
   </style>
 </head>
 <body>
@@ -136,7 +156,8 @@
 <div class="cover-copy"><p class="cover-location">Santamora · Guaramirim, SC</p>
 <h1>Cafeteria artesanal e <em>coffee break</em> para empresas.</h1>
 <p>O aroma do café passado na hora, o crocante do croissant e o creme entre as camadas de bolo. Escolha uma fatia na cafeteria ou monte uma mesa para receber sua equipe.</p>
-<div class="cover-actions"><a href="#eventos">Orçar coffee break</a><a href="#vitrine">Escolher cafés e doces</a></div></div><div class="ticker" aria-label="Especialidades e pedidos da Santa Mora"><div class="ticker-track"><div class="ticker-group"><span>ENCOMENDE SEU BOLO</span><span>PEÇA UM COFFEE BREAK</span><span>MONTE UMA CAIXA PRESENTEÁVEL</span><span>RESERVE PARA SEU EVENTO</span><span>FALE NO WHATSAPP</span></div><div class="ticker-group" aria-hidden="true"><span>ENCOMENDE SEU BOLO</span><span>PEÇA UM COFFEE BREAK</span><span>MONTE UMA CAIXA PRESENTEÁVEL</span><span>RESERVE PARA SEU EVENTO</span><span>FALE NO WHATSAPP</span></div><div class="ticker-group" aria-hidden="true"><span>ENCOMENDE SEU BOLO</span><span>PEÇA UM COFFEE BREAK</span><span>MONTE UMA CAIXA PRESENTEÁVEL</span><span>RESERVE PARA SEU EVENTO</span><span>FALE NO WHATSAPP</span></div><div class="ticker-group" aria-hidden="true"><span>ENCOMENDE SEU BOLO</span><span>PEÇA UM COFFEE BREAK</span><span>MONTE UMA CAIXA PRESENTEÁVEL</span><span>RESERVE PARA SEU EVENTO</span><span>FALE NO WHATSAPP</span></div></div></div></div></section>
+<div class="cover-actions"><a href="#eventos">Orçar coffee break</a><a href="#vitrine">Escolher cafés e doces</a></div></div></div>
+<div class="ticker" aria-label="Especialidades e pedidos da Santa Mora"><div class="ticker-track"><div class="ticker-group"><span>ENCOMENDE SEU BOLO</span><span>PEÇA UM COFFEE BREAK</span><span>MONTE UMA CAIXA PRESENTEÁVEL</span><span>RESERVE PARA SEU EVENTO</span><span>FALE NO WHATSAPP</span></div><div class="ticker-group" aria-hidden="true"><span>ENCOMENDE SEU BOLO</span><span>PEÇA UM COFFEE BREAK</span><span>MONTE UMA CAIXA PRESENTEÁVEL</span><span>RESERVE PARA SEU EVENTO</span><span>FALE NO WHATSAPP</span></div><div class="ticker-group" aria-hidden="true"><span>ENCOMENDE SEU BOLO</span><span>PEÇA UM COFFEE BREAK</span><span>MONTE UMA CAIXA PRESENTEÁVEL</span><span>RESERVE PARA SEU EVENTO</span><span>FALE NO WHATSAPP</span></div><div class="ticker-group" aria-hidden="true"><span>ENCOMENDE SEU BOLO</span><span>PEÇA UM COFFEE BREAK</span><span>MONTE UMA CAIXA PRESENTEÁVEL</span><span>RESERVE PARA SEU EVENTO</span><span>FALE NO WHATSAPP</span></div></div></div></section>
 <section class="story" id="bastidores"><div class="wrap story-grid"><div class="reel"><video autoplay muted loop playsinline poster="assets/video-preview.jpg" aria-label="Preparo de café na Santa Mora"><source src="assets/cafe-em-preparo.mp4" type="video/mp4"></video><div class="reel-caption"><b>Café passado na hora.</b><span>O tipo de pausa que muda o ritmo do dia.</span></div></div><div><div class="taste-head"><span class="eyebrow">DO BALCÃO, DO ATELIÊ E DA VITRINE</span><h2 class="display">TEM MAIS SABOR POR AQUI.</h2><p>O Instagram da Santa Mora mostra uma casa em movimento: doces, bebidas, lanches, presentes e encomendas para todos os tipos de vontade e de celebração.</p></div><div class="taste-grid"><div class="taste-item"><img src="assets/sobremesa-maracuja.jpg" alt="Sobremesa de maracujá Santa Mora"><span>Sobremesas autorais</span></div><div class="taste-item"><img src="assets/sobremesa-chocolate.jpg" alt="Sobremesa de chocolate Santa Mora"><span>Chocolate de verdade</span></div><div class="taste-item"><img src="assets/sobremesa-morango.jpg" alt="Sobremesa de morango Santa Mora"><span>Morango & creme</span></div><div class="taste-item"><img src="assets/sobremesa-pistache.jpg" alt="Sobremesa de pistache Santa Mora"><span>Pistache</span></div><div class="taste-item"><img src="assets/brigadeiro-amendoim.jpg" alt="Brigadeiros com amendoim"><span>Doces para festa</span></div><div class="taste-item"><img src="assets/brigadeiro-branco.jpg" alt="Brigadeiros brancos"><span>Caixas & lembranças</span></div></div></div></div></section>
 <section class="categories"><div class="wrap category-layout"><div><span class="eyebrow">UMA CASA PARA VÁRIOS MOMENTOS</span><h2 class="display">NÃO É SÓ BOLO. É A PARTE BOA DO DIA.</h2><p>Do café da manhã ao fim de tarde, da caixa presenteável ao evento da empresa: a Santa Mora combina vitrine, atendimento e encomendas para quem quer servir bem.</p><div class="category-list"><a href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener">Encomendas 🎂</a><a href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener">Doces 🍰</a><a href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener">Lanches 🥪</a><a href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener">Bebidas ☕</a><a href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener">Presentes 💝</a><a href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener">Bolinho fit ✨</a><a href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener">Ambiente 💜</a></div></div><aside class="hours"><strong>Passa aqui ou chama a gente.</strong><p><b>Segunda a sábado</b><br>09h às 19h</p><p><b>Feriados</b><br>14h às 19h</p><p>Rua Antônio Zimmermann, 137 • Centro • Guaramirim/SC</p><button class="cta" data-sale="quero confirmar a vitrine e o horário de hoje">Confirmar a vitrine de hoje</button></aside></div></section>
 <div class="chocolate" aria-hidden="true"></div>
