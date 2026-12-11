@@ -104,3 +104,20 @@
 @media(min-width:1101px){.mobile-menu{display:none!important}}
 @media(min-width:1101px){.hero-inner{align-items:flex-start;padding-top:210px;padding-bottom:58px}}
 @media(min-width:1101px) and (max-height:820px){.hero-inner{padding-top:210px;padding-bottom:58px}.hero-copy{padding:25px 30px 27px}.hero-copy .eyebrow{margin-bottom:11px}.hero h1{font-size:clamp(3.2rem,5.1vw,4.5rem);line-height:.94}.hero-lede{margin:13px 0 15px auto;font-size:.98rem;line-height:1.42}.hero-actions .button{min-height:43px;padding:10px 16px;font-size:.82rem}}
+
+/* Emendas onduladas conectam cada cor sem faixas claras entre seções. */
+.wave-pink-to-emerald{background:var(--pink);color:var(--emerald)}
+.wave-white-to-blue{background:#fff;color:var(--blue)}
+.wave-blue-to-pink{background:var(--blue);color:var(--pink)}
+.closing-cta::before,.closing-cta::after{content:none}
+.closing-inner .button{padding:16px 36px;font-size:1.05rem}
+@media(min-width:1025px){
+  .closing-cta{--closing-photo-size:clamp(150px,16vw,230px)}
+  .closing-inner{width:min(830px,calc(100% - var(--closing-photo-size) - var(--closing-photo-size) - 80px))}
+  .closing-photo{position:absolute;top:50%;width:var(--closing-photo-size);height:var(--closing-photo-size);margin:0;padding:10px;border:2px solid var(--cocoa);border-radius:20px;background:var(--cream);box-shadow:6px 6px 0 var(--cocoa)}
+  .closing-photo img{width:100%;height:100%;object-fit:cover;border-radius:11px}
+  .closing-photo-left{left:max(18px,calc(50% - 660px));transform:translateY(-50%) rotate(-6deg)}
+  .closing-photo-right{right:max(18px,calc(50% - 660px));transform:translateY(-50%) rotate(6deg)}
+}
+@media(max-width:1024px){.closing-photo{display:none}}
+@media(max-width:760px){.closing-inner .button{padding:14px 25px;font-size:.96rem}}
