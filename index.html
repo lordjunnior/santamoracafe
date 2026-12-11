@@ -73,6 +73,8 @@
     @media(max-width:860px){header .nav{width:calc(100% - 32px);grid-template-columns:1fr auto 1fr}.nav-left,.nav-right{gap:12px!important;padding:0!important;font-size:.82rem!important}.nav-left a:nth-child(3),.nav-right a:nth-child(2){display:none}header .brand{width:104px;height:104px;top:18px}.nav-right .cta{display:none}}
     header::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:85px;background:#FFFFFF}
     .hero-title .hero-line .plus{color:#361C15!important;opacity:1}
+    /* Em telas altas, a faixa fecha exatamente a primeira dobra. */
+    @media(min-width:861px){.hero{height:calc(100vh - 62px);min-height:720px}}
   </style>
 </head>
 <body>
