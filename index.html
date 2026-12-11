@@ -127,8 +127,9 @@
     .hero { display:grid; grid-template:1fr auto / minmax(0,1fr); place-items:stretch; height:auto; min-height:100svh; margin:0; }
     .hero > .wrap { min-width:0; height:auto; min-height:0; width:100%; margin:0; padding:160px clamp(20px,5vw,112px) 36px; }
     .hero > .ticker { position:relative; inset:auto; width:100%; }
-    .cover-copy { position:relative; z-index:1; width:min(48%,660px); padding:clamp(22px,2.2vw,36px); background:rgba(250,243,232,.72); border:1px solid rgba(255,255,255,.58); border-radius:24px; box-shadow:0 18px 54px rgba(54,28,21,.12); -webkit-backdrop-filter:blur(18px) saturate(118%); backdrop-filter:blur(18px) saturate(118%); }
+    .cover-copy { position:relative; z-index:1; width:min(48%,660px); padding:36px 40px; background:rgba(250,243,232,.72); border:1px solid rgba(255,255,255,.55); border-radius:24px; box-shadow:0 20px 40px rgba(54,28,21,.14); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
     .cover-copy h1 { font-size:clamp(2.25rem,min(3.35vw,6.2vh),4.25rem); }
+    .cover-actions a:not(:first-child) { border:1.5px solid #361C15; padding:12px 22px; border-radius:999px; text-decoration:none; }
     header .nav { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); grid-template-rows:85px; gap:0; }
     header .animated-logo { align-self:start; }
     @media(max-width:1100px) {
@@ -153,7 +154,8 @@
   <source media="(min-aspect-ratio: 3/2)" srcset="assets/mesa-panorama.webp">
   <img src="assets/mesa-santamora.webp" fetchpriority="high" alt="Composição de coffee break com croissants, bolo de morango e café">
 </picture>
-<div class="cover-copy"><h1>Cafeteria artesanal e <em>coffee break</em> para empresas.</h1>
+<div class="cover-copy"><p class="cover-location">SANTAMORA • CONFEITARIA ARTESANAL &amp; EVENTOS CORPORATIVOS</p>
+<h1>Cafeteria artesanal e <em>coffee break</em> para empresas.</h1>
 <p>O aroma do café passado na hora, o crocante do croissant e o creme entre as camadas de bolo. Escolha uma fatia na cafeteria ou monte uma mesa para receber sua equipe.</p>
 <div class="cover-actions"><a href="#eventos">Orçar coffee break</a><a href="#vitrine">Escolher cafés e doces</a></div></div></div>
 <div class="ticker" aria-label="Especialidades e pedidos da Santa Mora"><div class="ticker-track"><div class="ticker-group"><span>ENCOMENDE SEU BOLO</span><span>PEÇA UM COFFEE BREAK</span><span>MONTE UMA CAIXA PRESENTEÁVEL</span><span>RESERVE PARA SEU EVENTO</span><span>FALE NO WHATSAPP</span></div><div class="ticker-group" aria-hidden="true"><span>ENCOMENDE SEU BOLO</span><span>PEÇA UM COFFEE BREAK</span><span>MONTE UMA CAIXA PRESENTEÁVEL</span><span>RESERVE PARA SEU EVENTO</span><span>FALE NO WHATSAPP</span></div><div class="ticker-group" aria-hidden="true"><span>ENCOMENDE SEU BOLO</span><span>PEÇA UM COFFEE BREAK</span><span>MONTE UMA CAIXA PRESENTEÁVEL</span><span>RESERVE PARA SEU EVENTO</span><span>FALE NO WHATSAPP</span></div><div class="ticker-group" aria-hidden="true"><span>ENCOMENDE SEU BOLO</span><span>PEÇA UM COFFEE BREAK</span><span>MONTE UMA CAIXA PRESENTEÁVEL</span><span>RESERVE PARA SEU EVENTO</span><span>FALE NO WHATSAPP</span></div></div></div></section>
