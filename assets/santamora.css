@@ -198,3 +198,28 @@
   .site-header .calda-header{margin-top:68px}
 }
 @media(max-width:1100px){.site-header .nav{height:82px}.site-header .calda-header{margin-top:68px}}
+
+/* Full-bleed moving dessert gallery for the closing call to action. */
+.closing-cta{overflow:hidden;padding:clamp(54px,6vw,84px) 0 72px}
+.closing-cta::before,.closing-cta::after{content:none}
+.closing-inner{width:min(900px,calc(100% - 40px));max-width:900px}
+.closing-inner .eyebrow{margin:0 0 11px;font-size:1rem}
+.closing-inner h2{font-size:clamp(2.8rem,4.5vw,4.4rem);line-height:.98}
+.closing-inner>p:not(.eyebrow){max-width:540px;margin:15px auto 22px;font-size:1.15rem;line-height:1.55}
+.closing-inner .button{padding:18px 40px;font-size:1.1rem}
+.desire-marquee{position:relative;width:100vw;margin:56px 0 0 calc(50% - 50vw);overflow:hidden;padding:20px 0 27px;}
+.desire-track{display:flex;width:max-content;will-change:transform;animation:marquee-scroll 35s linear infinite}
+.desire-group{display:flex;flex:none;align-items:center;gap:24px;width:max-content;padding:0 12px 8px}
+.desire-card{position:relative;z-index:1;box-sizing:border-box;width:240px;height:260px;flex:0 0 240px;padding:10px;overflow:visible;border:2px solid var(--cocoa);border-radius:20px;background:var(--cream);box-shadow:5px 5px 0 var(--cocoa);transform:rotate(0);transition:transform .3s ease,box-shadow .3s ease}
+.desire-card:nth-child(odd){transform:rotate(-2.5deg)}
+.desire-card:nth-child(even){transform:rotate(2.5deg)}
+.desire-card img{display:block;width:100%;height:100%;border-radius:11px;object-fit:cover}
+.desire-order-cta{position:absolute;left:50%;bottom:18px;z-index:2;display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 17px;border:1.5px solid var(--cocoa);border-radius:999px;background:var(--pink);color:var(--cocoa);font-size:.78rem;font-weight:800;white-space:nowrap;opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:opacity .2s ease,transform .2s ease}
+.desire-order-cta span{font-size:1rem}
+.desire-card:hover,.desire-card:focus-within{z-index:20;transform:rotate(0) scale(1.07);box-shadow:7px 8px 0 var(--cocoa)}
+.desire-card:hover .desire-order-cta,.desire-card:focus-within .desire-order-cta{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.desire-marquee:hover .desire-track,.desire-marquee:focus-within .desire-track{animation-play-state:paused}
+@keyframes marquee-scroll{to{transform:translateX(-50%)}}
+@media(hover:none){.desire-order-cta{bottom:16px;opacity:1;pointer-events:auto;transform:translate(-50%,0)}}
+@media(max-width:760px){.closing-cta{padding:50px 0 56px}.closing-inner{width:calc(100% - 36px)}.closing-inner .eyebrow{font-size:.88rem}.closing-inner h2{font-size:clamp(2.8rem,11vw,4.2rem)}.closing-inner>p:not(.eyebrow){font-size:1rem}.closing-inner .button{padding:16px 30px;font-size:1rem}.desire-marquee{margin-top:38px;padding-block:17px 22px}.desire-group{gap:18px}.desire-card{width:210px;height:230px;flex-basis:210px}.desire-order-cta{min-height:38px;bottom:15px;padding:8px 13px;font-size:.72rem;opacity:1;pointer-events:auto;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){.desire-track{animation:none}.desire-card,.desire-order-cta{transition:none}}

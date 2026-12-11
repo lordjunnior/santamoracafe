@@ -17,6 +17,20 @@
     logo.addEventListener('focus', blink);
   }
 
+  const desireTrack = document.querySelector('.desire-track');
+  const desireGroup = desireTrack?.querySelector('.desire-group');
+  if (desireTrack && desireGroup) {
+    desireGroup.querySelectorAll('[data-desire-item]').forEach((link) => {
+      const item = link.dataset.desireItem;
+      const message = `Olá, Santamora! Vi a vitrine do site e quero pedir ${item}. Pode me informar os sabores disponíveis, valores e como retirar?`;
+      link.href = `https://wa.me/5547996423875?text=${encodeURIComponent(message)}`;
+    });
+    const duplicate = desireGroup.cloneNode(true);
+    duplicate.setAttribute('aria-hidden', 'true');
+    duplicate.querySelectorAll('a').forEach((link) => link.setAttribute('tabindex', '-1'));
+    desireTrack.append(duplicate);
+  }
+
   const navToggle = document.querySelector('.nav-toggle');
   const mobileMenu = document.querySelector('#mobile-menu');
   const setMobileMenu = (open) => {
