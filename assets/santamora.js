@@ -17,6 +17,28 @@
     logo.addEventListener('focus', blink);
   }
 
+  const navToggle = document.querySelector('.nav-toggle');
+  const mobileMenu = document.querySelector('#mobile-menu');
+  const setMobileMenu = (open) => {
+    if (!navToggle || !mobileMenu) return;
+    mobileMenu.hidden = !open;
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  };
+  navToggle?.addEventListener('click', () => setMobileMenu(mobileMenu.hidden));
+  mobileMenu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMobileMenu(false));
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setMobileMenu(false);
+  });
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    if (mobileMenu && !mobileMenu.hidden && !event.target.closest('.mobile-menu, .nav-toggle')) {
+      setMobileMenu(false);
+    }
+  });
+
   const form = document.querySelector('#quote-form');
   form?.addEventListener('submit', (event) => {
     event.preventDefault();

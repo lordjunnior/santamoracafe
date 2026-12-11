@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Pacifico&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/santamora.css?v=6">
+  <link rel="stylesheet" href="assets/santamora.css?v=9">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Bakery","name":"Santamora Confeitaria & Café","telephone":"+5547996433875","image":"https://santamora-proposta.vercel.app/assets/mesa-panorama.webp","address":{"@type":"PostalAddress","streetAddress":"Rua Antônio Zimmermann, 137","addressLocality":"Guaramirim","addressRegion":"SC","addressCountry":"BR"},"sameAs":["https://www.instagram.com/santamoracafe/"]}
   </script>
@@ -27,17 +27,24 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
     <nav class="nav" aria-label="Navegação principal">
+      <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
       <div class="nav-side nav-left"><a href="#inicio" aria-current="page">Início</a><a href="#orcador" data-order-open="rapido">Delícias</a><a href="#orcador" data-order-open="caixa">Presentes</a></div>
       <a class="brand" href="#inicio" aria-label="Santamora — voltar ao início"><img src="assets/santamora-logo-oficial.jpg" alt="Mascote Santamora Confeitaria e Café"><img src="assets/santamora-logo-piscando.jpg" alt="" aria-hidden="true"></a>
-      <div class="nav-side nav-right"><a href="#orcador" data-order-open="festa">Eventos</a><a href="#orcador" data-order-open="empresa">Para empresas</a><a class="nav-cta" href="#orcador" data-order-open="rapido">Montar pedido <span aria-hidden="true">↗</span></a></div>
+      <div class="nav-side nav-right"><a href="#orcador" data-order-open="festa">Eventos</a><a href="#orcador" data-order-open="empresa">Para empresas</a><a class="nav-cta" href="#orcador" data-order-open="rapido"><span class="nav-cta-full">Montar pedido</span><span class="nav-cta-short">Pedir</span><span aria-hidden="true">↗</span></a></div>
     </nav>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#inicio">Início</a>
+      <a href="#orcador" data-order-open="rapido">Delícias &amp; cafés</a>
+      <a href="#orcador" data-order-open="caixa">Presentes</a>
+      <a href="#orcador" data-order-open="festa">Eventos e celebrações</a>
+      <a href="#orcador" data-order-open="empresa">Coffee break para empresas</a>
+    </div>
     <div class="calda-header" aria-hidden="true"></div>
   </header>
 
   <main id="conteudo">
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <picture class="hero-photo"><source media="(max-width: 680px)" srcset="assets/mesa-santamora.webp"><img src="assets/mesa-panorama.webp" alt="Mesa Santamora com bolo de morango, croissants, pães de queijo e café" fetchpriority="high"></picture>
-      <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-copy">
           <p class="eyebrow">SANTAMORA <span>•</span> CONFEITARIA ARTESANAL &amp; EVENTOS</p>
@@ -168,6 +175,6 @@
   </main>
 
   <footer class="site-footer"><div class="container footer-top"><a class="footer-brand" href="#inicio"><img src="assets/santamora-logo-oficial.jpg" alt="Mascote Santamora"><span>Santamora<small>Confeitaria &amp; Café</small></span></a><p>Um café, um doce e um motivo<br>para deixar o dia mais gostoso.</p><div class="footer-links"><a href="#orcador" data-order-open="rapido">Cardápio</a><a href="#orcador" data-order-open="festa">Eventos</a><a href="#orcador" data-order-open="empresa">Coffee break</a><a href="https://www.instagram.com/santamoracafe/" target="_blank" rel="noopener">Instagram ↗</a></div><a class="footer-whats" href="#orcador" data-order-open="rapido">Montar pedido <span>↗</span></a></div><div class="container footer-bottom"><span>© <span id="year">2026</span> Santamora Confeitaria &amp; Café</span><span>Feito com carinho em Guaramirim, SC</span></div></footer>
-  <script src="assets/santamora.js?v=7" defer></script>
+  <script src="assets/santamora.js?v=9" defer></script>
 </body>
 </html>
