@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="Mascote Santa Mora">
+  <path d="M110 12c12 0 17 10 28 13 11 4 22-2 31 5 10 7 8 19 16 28 7 9 20 11 23 23 3 11-6 20-5 31 1 12 12 20 9 31-3 12-16 15-23 24-7 9-5 22-15 29-9 7-21 2-32 6-11 4-17 15-29 15s-19-11-30-15c-11-4-23 1-32-6-10-7-8-20-15-29-7-9-20-12-23-24-3-11 8-19 9-31 1-11-8-20-5-31 3-12 16-14 23-23 8-9 6-21 16-28 9-7 20-1 31-5 11-3 16-13 28-13Z" fill="#fff9eb" stroke="#552D24" stroke-width="7"/>
+  <circle cx="110" cy="110" r="75" fill="none" stroke="#552D24" stroke-width="6" stroke-dasharray="10 8"/>
+  <path d="M67 105c0-34 19-55 44-55s43 21 43 55v35H67Z" fill="#FF95C3" stroke="#552D24" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M73 101c4-35 66-48 76 5-12-7-24-5-33-17-8 14-28 19-43 12Z" fill="#552D24"/>
+  <circle cx="95" cy="113" r="4" fill="#552D24"/><circle cx="128" cy="113" r="4" fill="#552D24"/>
+  <path d="M96 132c8 9 20 9 29 0" fill="none" stroke="#552D24" stroke-width="5" stroke-linecap="round"/>
+  <path d="M91 151h39l8 28H83Z" fill="#D7DF63" stroke="#552D24" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M99 162h23" stroke="#552D24" stroke-width="5" stroke-linecap="round"/>
+</svg>
