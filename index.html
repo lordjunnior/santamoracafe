@@ -49,6 +49,19 @@
     header .brand:hover,header .brand:focus-visible{filter:drop-shadow(0 8px 7px #4A25183d)}
     header .brand:hover img,header .brand:focus-visible img{transform:translateY(-5px) rotate(-3deg);box-shadow:0 9px 0 #4A2518}
     @media(prefers-reduced-motion:reduce){header .brand,header .brand img{transition:none}header .brand:hover img,header .brand:focus-visible img{transform:none}}
+    /* Paleta oficial Santamora: remove lima e coral em favor do sistema coeso. */
+    :root{--cream:#FAF3E8;--cream-2:#FFFFFF;--cocoa:#361C15;--choco:#361C15;--lime:#1B4D3E;--pink:#F884BA;--butter:#FAF3E8;--lav:#E8EEFC;--coral:#F884BA;--ink:#361C15;--gold:#E6C27A}
+    body{background:var(--cream);color:var(--ink)}
+    .cta.primary,.cta.dark{border-color:var(--cocoa)}.cta.primary{background:var(--pink);color:var(--cocoa)}.cta.dark{background:var(--cocoa);color:#fff}
+    .ticker{background:var(--pink);border-color:var(--cocoa)}
+    .story{background:#FFFFFF}.categories{background:var(--pink)}.moments{background:var(--cream)}.social{background:#FFFFFF}.final{background:var(--pink)}
+    .categories .category-list a,.hours{border-color:var(--cocoa)}.category-list a,.choice-card .cta{background:#FFFFFF}.category-list a:hover{background:var(--cream)}.hours{background:#1B4D3E;color:var(--cream)}.hours .cta{background:var(--pink);color:var(--cocoa)}
+    .moments-choice{background:var(--cream)}.moments-choice::before{background:var(--cream)}.choice-card,.choice-card:nth-child(1),.choice-card:nth-child(2){background:#FFFFFF;border-color:var(--cocoa)}.choice-card:nth-child(3){background:#E8EEFC}.choice-icon{background:var(--cream);border-color:var(--cocoa)}.choice-card:hover{box-shadow:6px 6px 0 var(--cocoa)}
+    .sensory{background:var(--pink)}.sensory::before{background:var(--pink)}.bento-card{border-color:var(--cocoa);background:var(--cocoa)}
+    .corporate{background:#1B4D3E;color:var(--cream)}.corporate::before{background:#1B4D3E}.corporate .eyebrow,.pillar b{color:var(--gold)}.corporate .intro,.pillar span,.form-note{color:var(--cream)}.pillars{border-color:#FAF3E866}.pillar{border-color:#FAF3E866}.quote-form{border-color:var(--cream);background:#FAF3E80c}.quote-form input,.quote-form select{background:#FFFFFF;color:var(--cocoa);border-color:#FAF3E899}.quote-form .cta{background:var(--pink);color:var(--cocoa);border-color:var(--cocoa);box-shadow:4px 4px 0 var(--gold)}.quote-form .cta:hover{box-shadow:2px 2px 0 var(--gold)}
+    footer{background:#1B4D3E;color:var(--cream)}
+    header .navlinks a,header .navlinks a:first-child{color:var(--cocoa)}
+    .hero-title,.hero-copy{color:var(--cocoa)}.hero-title span:first-child{color:var(--pink)}.hero-copy .cta{background:var(--pink);color:var(--cocoa);border-color:var(--cocoa);box-shadow:4px 5px 0 var(--cocoa)}
   </style>
 </head>
 <body>
