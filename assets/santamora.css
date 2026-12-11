@@ -93,7 +93,7 @@
 .receipt-heading>[data-summary-detail]{display:block;margin-top:11px;color:rgba(54,28,21,.75);font-size:.82rem;line-height:1.5}
 .receipt-items{display:grid;gap:9px;margin:20px 0;padding:17px 0;border-top:1px solid rgba(54,28,21,.2);border-bottom:1px solid rgba(54,28,21,.2);list-style:none}
 .receipt-items li{display:flex;justify-content:space-between;gap:14px;font-size:.81rem;line-height:1.45}
-.receipt-items .receipt-empty{color:rgba(54,28,21,.62);font-style:italic}
+.receipt-items .receipt-empty{color:#361C15;font-style:italic}
 .receipt-fields{display:grid;gap:13px;margin-bottom:18px}
 .receipt-fields .field-label{display:grid;gap:7px;font-size:.77rem;font-weight:700}
 .receipt-fields .field-label small{font-size:.7rem;font-weight:400;color:rgba(54,28,21,.65)}
@@ -237,7 +237,7 @@
 .concierge-address strong{font:600 1.18rem/1.18 "Playfair Display",Georgia,serif;color:#FAF3E8}
 .concierge-address span{font-size:.82rem;color:rgba(250,243,232,.86)}
 .concierge-hours{margin:0 0 9px;font-size:.79rem;color:rgba(250,243,232,.82);line-height:1.4}
-.concierge-perks{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.72rem;font-weight:700;color:#F884BA}
+.concierge-perks{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.72rem;font-weight:700;color:#FFD1E4}
 .concierge-map-card{min-width:0;display:flex;flex-direction:column;background:#fff;border:1.5px solid #361C15;border-radius:26px;box-shadow:6px 6px 0px #361C15;overflow:hidden}
 .map-card-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 16px;background:#FAF3E8;border-bottom:1.5px solid #361C15}
 .map-mode-tabs{display:inline-flex;flex-wrap:wrap;gap:7px}
